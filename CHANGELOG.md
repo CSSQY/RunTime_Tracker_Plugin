@@ -2,6 +2,14 @@
 
 本文件记录 `CSSQY.RunTime_Tracker_Plugin` 的版本变更。每版分为**主要功能**（用户可感知的新能力）与**细节**（修复、行为调整、插件 SDK / API 适配）两部分，一条一行。
 
+## [1.2.3]
+
+### 细节
+
+- 宿主适配：`_manifest.json` 的 `host_application.max_version` 提升至 `1.5.99`，插件在 MaiBot 1.5.x 下不再以兼容模式加载并提示迁移；宿主最低版本仍为 `1.3.0`，SDK 范围不变。
+- 验证：已核对 MaiBot 1.5.0 的 Command 回调参数（`stream_id` / `user_id` / `matched_groups`）与 `send.text` 能力用法一致；`maibot-plugin-sdk` 2.24.0 相对 2.16.0 只有新增能力，`@Command` / `@Tool(description=...)` 与 `ToolParameterInfo` 用法未变，无需改动插件代码。
+- 版本：`_manifest.json` 与 `plugin.py` 版本号更新为 `1.2.3`，README 兼容范围同步；配置结构未变，`config_version` 保持 `1.2.1`。
+
 ## [1.2.2]
 
 ### 细节
